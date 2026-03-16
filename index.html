@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸心动的年岁差情感测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #ffeef3);
+            min-height: 100vh;
+            padding: 10px;
+            color: #5a5a5a;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .sakura {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ffc0cb;
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fff5f7;
+            border-radius: 15px;
+        }
+
+        .intro h2 {
+            color: #ff69b4;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .intro p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .test-section {
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff69b4;
+        }
+
+        .test-section h3 {
+            color: #ff69b4;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .test-section h3::before {
+            content: "🔮";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .question {
+            margin-bottom: 18px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #ffe0e6;
+        }
+
+        .question-number {
+            color: #ff69b4;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .question-text {
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            padding: 12px;
+            background: #fffaf0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 14px;
+        }
+
+        .option:hover {
+            background: #fff0f5;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            background: #ffe0e6;
+            border-color: #ff69b4;
+        }
+
+        .calculate-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px auto;
+            transition: transform 0.3s ease;
+            max-width: 280px;
+        }
+
+        .calculate-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .result-section {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #4169e1;
+            display: none;
+        }
+
+        .result-section h3::before {
+            content: "📈";
+        }
+
+        .result-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 2px solid #87ceeb;
+        }
+
+        .result-title {
+            color: #4169e1;
+            font-size: 18px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .result-description {
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .result-description p {
+            margin-bottom: 12px;
+        }
+
+        .attraction-list, .challenge-list {
+            margin: 12px 0;
+            padding-left: 20px;
+        }
+
+        .attraction-list li, .challenge-list li {
+            margin: 6px 0;
+            padding-left: 15px;
+            position: relative;
+            font-size: 13px;
+        }
+
+        .attraction-list li::before {
+            content: "🌟";
+            position: absolute;
+            left: -15px;
+        }
+
+        .challenge-list li::before {
+            content: "⚠️";
+            position: absolute;
+            left: -15px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 15px;
+            color: #ff69b4;
+            font-style: italic;
+            font-size: 13px;
+            background: #fff5f7;
+            margin-top: 20px;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (min-width: 600px) {
+            body {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .intro h2 {
+                font-size: 20px;
+            }
+            
+            .question-text {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸「心动的年岁差」情感测试</h1>
+            <p>探索你内心关于年龄差的真实偏好</p>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <h2>📝 测试导语</h2>
+                <p>在爱情的象限里，年龄从来不是简单的数字。</p>
+                <p>是沉稳包容的年上更让你安心，还是青春活力的年下更让你心动？</p>
+                <p>这份测试将带你探索内心真实的偏好，揭开你情感模式中关于「年龄差」的秘密。</p>
+            </div>
+            
+            <div class="test-section">
+                <h3>测试题目（请选择你的答案）</h3>
+                <div id="questions-container">
+                    <!-- Questions will be generated by JavaScript -->
+                </div>
+                
+                <button class="calculate-btn" onclick="calculateScore()">📊 查看我的结果</button>
+            </div>
+            
+            <div class="result-section" id="result-section">
+                <h3>你的专属结果</h3>
+                <div id="result-display">
+                    <!-- Result will be displayed here -->
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>💕 <span class="heart-icon">💖</span> 最后的话 <span class="heart-icon">💖</span></p>
+                <p>无论测试结果如何，请记住：真正的情感连结超越所有框架。</p>
+                <p>年龄只是众多维度中的一个，而心灵的共鸣、相互的尊重与成长的支持，才是关系长久的关键。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "约会时，你更期待对方为你安排什么？",
+            "当遇到困难时，你希望伴侣的第一反应是？",
+            "你更欣赏哪种特质？",
+            "关于未来的规划，你倾向于？",
+            "在争吵后，你希望对方如何和解？",
+            "你理想中的礼物是？",
+            "如何看待“被照顾”的感觉？",
+            "你更容易被哪种瞬间打动？",
+            "关于人生经验差异，你的看法是？",
+            "在社交场合中，你希望伴侣扮演什么角色？",
+            "学习新事物时，你偏好哪种互动模式？",
+            "如何看待“幼稚”的行为？",
+            "当你情绪低落时，最需要的是？",
+            "关于生活节奏，你倾向于？",
+            "你更看重伴侣哪方面的“成长”？",
+            "如何处理财务观念差异？",
+            "你理想中的日常相处模式是？",
+            "当对方依赖你时，你感觉如何？",
+            "关于年龄差可能带来的议论，你的态度是？",
+            "用一句话描述你心中的理想爱情，最接近？"
+        ];
+
+        const options = [
+            ["A. 成熟有品味的餐厅或展览", "B. 新鲜刺激的冒险或网红打卡地", "C. 安静温馨的居家时光", "D. 随性而为，临时决定"],
+            ["A. 冷静分析，给出实际解决方案", "B. 用热情和乐观感染你", "C. 默默陪伴，给你空间", "D. 和你一起情绪化，共同发泄"],
+            ["A. 稳重可靠，处事周全", "B. 活力四射，充满创意", "C. 温柔体贴，善解人意", "D. 直率天真，毫不做作"],
+            ["A. 对方有清晰的蓝图并能引领你", "B. 两人一起探索未知的可能性", "C. 平稳安定，细水长流", "D. 享受当下，不为遥远未来焦虑"],
+            ["A. 理性沟通，主动厘清问题", "B. 用俏皮的方式逗你开心", "C. 耐心等待，给你时间消化", "D. 真诚道歉，流露脆弱一面"],
+            ["A. 实用且有品质的物件", "B. 新奇有趣的体验或创意手作", "C. 充满回忆意义的手写信件", "D. 突然的惊喜，不在乎形式"],
+            ["A. 很有安全感，享受被呵护", "B. 偶儿可以，但更想平等互动", "C. 相互照顾才是理想状态", "D. 不太喜欢，觉得有点束缚"],
+            ["A. 对方展现你不具备的成熟智慧时", "B. 对方流露出孩子气的真诚时", "C. 默契无言却心灵相通的时刻", "D. 一起疯狂做傻事的快乐瞬间"],
+            ["A. 对方的经验能帮助我成长", "B. 我也有自己的见解可以分享", "C. 差异让彼此视野更开阔", "D. 不太在意，感觉对了就行"],
+            ["A. 游刃有余，能为你化解尴尬", "B. 和你一起活跃气氛，玩得开心", "C. 安静陪伴，适时为你解围", "D. 做自己就好，无所谓角色"],
+            ["A. 对方作为引导者，耐心教导你", "B. 一起摸索，互相分享发现", "C. 各自学习，偶尔交流心得", "D. 看心情，有时教对方有时被教"],
+            ["A. 偶尔可爱，但经常这样会有点头疼", "B. 很有趣，是关系的调味剂", "C. 分场合，私下可以接受", "D. 完全没问题，真实最重要"],
+            ["A. 有人告诉你“一切都会好起来”并给出建议", "B. 有人带你转移注意力，忘记烦恼", "C. 有人静静听你倾诉", "D. 有人陪你一起吐槽发泄"],
+            ["A. 规律有序，有仪式感", "B. 灵活多变，充满新鲜感", "C. 舒适自在，不紧不慢", "D. 随心所欲，不被计划束缚"],
+            ["A. 事业成就与社会能力", "B. 个人兴趣与创造力", "C. 情绪管理与共情能力", "D. 保持初心与纯粹特质"],
+            ["A. 希望对方有成熟的理财观念", "B. 可以接受不同的消费观，只要快乐", "C. 慢慢磨合，找到平衡点", "D. 不太考虑这个问题"],
+            ["A. 对方能安排好许多事情，你感到安心", "B. 总是有新的点子，生活不无聊", "C. 平淡温馨，互相扶持", "D. 像好朋友一样打打闹闹"],
+            ["A. 有压力，更希望被依赖", "B. 很开心，证明自己被需要", "C. 自然的事，互相依赖", "D. 有点麻烦，更喜欢独立空间"],
+            ["A. 不太在意，感情是两个人的事", "B. 有点担心，但爱能克服一切", "C. 会谨慎考虑，但不会完全被影响", "D. 完全不在乎，别人的看法不重要"],
+            ["A. “港湾般的安心”", "B. “冒险般的精彩”", "C. “清茶般的温润”", "D. “烟火般的绚烂”"]
+        ];
+
+        // Generate questions
+        function generateQuestions() {
+            const container = document.getElementById('questions-container');
+            let html = '';
+
+            questions.forEach((question, index) => {
+                html += `
+                    <div class="question">
+                        <span class="question-number">第${index + 1}题</span>
+                        <div class="question-text">${question}</div>
+                        <div class="options">
+                            ${options[index].map((opt, optIndex) => `
+                                <div class="option" onclick="selectOption(${index}, '${String.fromCharCode(65 + optIndex)}')">
+                                    ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Store selected answers
+        let selectedAnswers = new Array(20).fill('');
+
+        function selectOption(questionIndex, option) {
+            selectedAnswers[questionIndex] = option;
+
+            // Update UI
+            const questionElement = document.querySelectorAll('.question')[questionIndex];
+            const options = questionElement.querySelectorAll('.option');
+
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            const optionIndex = option.charCodeAt(0) - 65;
+            options[optionIndex].classList.add('selected');
+        }
+
+        function calculateScore() {
+            if (selectedAnswers.some(answer => answer === '')) {
+                alert('请完成所有题目后再查看结果！');
+                return;
+            }
+
+            let totalScore = 0;
+            selectedAnswers.forEach(answer => {
+                switch(answer) {
+                    case 'A': totalScore += 2; break;
+                    case 'B': totalScore += 1; break;
+                    case 'C': totalScore += 3; break;
+                    case 'D': totalScore += 0; break;
+                }
+            });
+
+            displayResult(totalScore);
+        }
+
+        function displayResult(score) {
+            let resultHtml = '';
+
+            if (score >= 40 && score <= 60) {
+                resultHtml = `
+                    <div class="result-card">
+                        <div class="result-title">🌟 经典「年上倾向者」· 慕智型</div>
+                        <div class="result-description">
+                            <p><strong>核心解读：</strong>你被成熟智慧深深吸引，在情感中渴望被引领、被包容。对方的人生经验、处事能力对你而言极具魅力，你欣赏那些"游刃有余"的时刻。</p>
+                            
+                            <h4>吸引力来源：</h4>
+                            <ul class="attraction-list">
+                                <li>安全感与稳定感</li>
+                                <li>无需言说的默契与理解</li>
+                                <li>被呵护的温暖体验</li>
+                                <li>从对方身上学习成长</li>
+                            </ul>
+                            
+                            <h4>潜在挑战：</h4>
+                            <ul class="challenge-list">
+                                <li>可能产生过度依赖</li>
+                                <li>权力关系需要平衡</li>
+                                <li>新鲜感需要共同维护</li>
+                            </ul>
+                            
+                            <p><strong>关系建议：</strong>不必为自己的偏好感到羞怯，成熟的感情同样可以充满激情。保持自我成长，让关系成为相互滋养的土壤而非单方面的避风港。</p>
+                        </div>
+                    </div>
+                `;
+            } else if (score >= 20 && score <= 39) {
+                resultHtml = `
+                    <div class="result-card">
+                        <div class="result-title">🌈 活力「年下吸引者」· 能量型</div>
+                        <div class="result-description">
+                            <p><strong>核心解读：</strong>你渴望平等、活泼的伴侣关系，青春活力与纯粹真诚对你有着天然的吸引力。你享受带领对方探索世界，也乐于从ta眼中重新发现生活的色彩。</p>
+                            
+                            <h4>吸引力来源：</h4>
+                            <ul class="attraction-list">
+                                <li>毫无保留的热情与真诚</li>
+                                <li>生活充满新鲜与可能性</li>
+                                <li>平等的伙伴关系</li>
+                                <li>保持年轻心态的感染力</li>
+                            </ul>
+                            
+                            <h4>潜在挑战：</h4>
+                            <ul class="challenge-list">
+                                <li>现实压力的协调</li>
+                                <li>人生阶段的差异</li>
+                                <li>情绪稳定性的磨合</li>
+                            </ul>
+                            
+                            <p><strong>关系建议：</strong>享受活力的同时，建立深层的情感联结。帮助彼此成长，而非停留在表面的快乐。记住，年龄不是成熟的唯一标尺。</p>
+                        </div>
+                    </div>
+                `;
+            } else if (score >= 0 && score <= 19) {
+                resultHtml = `
+                    <div class="result-card">
+                        <div class="result-title">🌸 自由「无龄感追随者」· 直觉型</div>
+                        <div class="result-description">
+                            <p><strong>核心解读：</strong>年龄对你而言真的只是个数字！你完全凭感觉和当下状态选择伴侣，对方的灵魂特质远胜过任何社会标签。你讨厌被定义，追求最真实的情感碰撞。</p>
+                            
+                            <h4>吸引力来源：</h4>
+                            <ul class="attraction-list">
+                                <li>纯粹的心动感觉</li>
+                                <li>灵魂层面的契合</li>
+                                <li>打破常规的自由感</li>
+                                <li>每个当下的真诚互动</li>
+                            </ul>
+                            
+                            <h4>潜在挑战：</h4>
+                            <ul class="challenge-list">
+                                <li>需要更强的内在安全感</li>
+                                <li>可能面临更多外界不解</li>
+                                <li>关系模式需要更多探索</li>
+                            </ul>
+                            
+                            <p><strong>关系建议：</strong>信任自己的直觉，但也要给关系足够的时间展现全貌。建立清晰的沟通模式，让自由不成为模糊的借口。</p>
+                        </div>
+                    </div>
+                `;
+            } else if (score > 60) {
+                resultHtml = `
+                    <div class="result-card">
+                        <div class="result-title">🌙 细腻「平衡探索者」· 融合型</div>
+                        <div class="result-description">
+                            <p><strong>核心解读：</strong>你有着复杂而细腻的情感需求，既渴望安稳又向往活力。你理想中的关系超越了简单的年龄框架，追求的是特质上的互补与完整。</p>
+                            
+                            <h4>吸引力来源：</h4>
+                            <ul class="attraction-list">
+                                <li>多重需求的满足</li>
+                                <li>深度与广度兼具的连结</li>
+                                <li>互相补全的圆满感</li>
+                                <li>动态平衡的美妙</li>
+                            </ul>
+                            
+                            <h4>潜在挑战：</h4>
+                            <ul class="challenge-list">
+                                <li>现实中的完美匹配可遇不可求</li>
+                                <li>容易陷入选择纠结</li>
+                                <li>需要更高的情感智慧</li>
+                            </ul>
+                            
+                            <p><strong>关系建议：</strong>不必寻找"完美对象"，而是培养"完美关系"。每个人都有多面性，关键是在关系中共同创造那个让你们都舒适的空间。</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('result-display').innerHTML = resultHtml;
+            document.getElementById('result-section').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize the page
+        window.onload = function() {
+            generateQuestions();
+
+            // Create sakura petals
+            for (let i = 0; i < 15; i++) {
+                createSakura();
+            }
+        };
+
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.className = 'sakura';
+            sakura.style.left = Math.random() * 100 + 'vw';
+            sakura.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            sakura.style.animationDelay = Math.random() * 5 + 's';
+            sakura.style.opacity = Math.random() * 0.5 + 0.3;
+            sakura.style.width = (Math.random() * 12 + 8) + 'px';
+            sakura.style.height = sakura.style.width;
+            document.querySelector('.header').appendChild(sakura);
+        }
+    </script>
+</body>
+</html>
